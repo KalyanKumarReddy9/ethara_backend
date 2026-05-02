@@ -8,11 +8,21 @@ const {
   updateTask,
   deleteTask
 } = require('../controllers/task.controller');
+const {
+  createResourceLimiter,
+  createSustainedLimiter
+} = require('../middleware/rateLimit.middleware');
 
 router.use(authMiddleware);
 
 router.get('/', getTasks);
-router.post('/', requireRole(['admin']), createTask);
+router.post(
+  '/',
+  requireRole(['admin']),
+  createResourceLimiter,
+  createSustainedLimiter,
+  createTask
+);
 router.put('/:id', updateTask);
 router.delete('/:id', requireRole(['admin']), deleteTask);
 

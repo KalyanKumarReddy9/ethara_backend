@@ -9,6 +9,9 @@ const messageRoutes = require('./routes/message.routes');
 
 const app = express();
 
+/** Behind Render/nginx — needed for correct IP in rate limiting */
+app.set('trust proxy', 1);
+
 const allowedOrigins = getAllowedOrigins();
 
 app.use(

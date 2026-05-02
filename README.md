@@ -43,3 +43,10 @@ Alternatively use **Blueprint** and import `render.yaml`, then add the secret en
 ### Frontend
 
 Point your frontend API base URL to this service’s public URL (e.g. `https://ethara-backend.onrender.com/api`).
+
+### Rate limiting
+
+- **Auth** (`POST /login`, `/register`): global limit per IP to reduce brute-force attempts.
+- **Create project / create task**: burst limit (max **1 create every 2 seconds** per IP) plus **30 creates per minute** — reduces duplicate submits and abuse. Correct client IP requires **`trust proxy`** (enabled for production-style hosting).
+
+Responses use HTTP **429** with `{ success: false, message: "..." }`.

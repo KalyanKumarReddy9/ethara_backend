@@ -9,12 +9,22 @@ const {
   deleteProject,
   getProjectById
 } = require('../controllers/project.controller');
+const {
+  createResourceLimiter,
+  createSustainedLimiter
+} = require('../middleware/rateLimit.middleware');
 
 router.use(authMiddleware);
 
 router.get('/', getProjects);
 router.get('/:id', getProjectById);
-router.post('/', requireRole(['admin']), createProject);
+router.post(
+  '/',
+  requireRole(['admin']),
+  createResourceLimiter,
+  createSustainedLimiter,
+  createProject
+);
 router.put('/:id', requireRole(['admin']), updateProject);
 router.delete('/:id', requireRole(['admin']), deleteProject);
 
