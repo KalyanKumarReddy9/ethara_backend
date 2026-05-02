@@ -8,7 +8,7 @@ Express + MongoDB API for the task/project manager (REST + Socket.IO chat).
 |----------|------------------------|-------------|
 | `MONGO_URI` | Yes | MongoDB connection string (e.g. MongoDB Atlas). |
 | `JWT_SECRET` | Yes | Secret for signing JWTs (long random string). |
-| `CLIENT_URL` | Yes | Your **frontend** origin (CORS + Socket.IO), e.g. `https://your-app.onrender.com`. No trailing slash. |
+| `CLIENT_URL` | Yes | Frontend origin(s) for CORS + Socket.IO — **no trailing slash**. Use commas for multiple, e.g. `http://localhost:3000,https://your-app.onrender.com`. |
 | `PORT` | No | Set automatically on [Render](https://render.com). |
 
 Copy `.env.example` to `.env` for local development.

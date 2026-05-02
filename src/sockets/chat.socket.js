@@ -1,10 +1,11 @@
 const { Server } = require('socket.io');
 const Message = require('../models/message.model');
+const { getAllowedOrigins } = require('../config/corsOrigins');
 
 const initializeChatSocket = (server) => {
   const io = new Server(server, {
     cors: {
-      origin: process.env.CLIENT_URL || 'http://localhost:3000',
+      origin: getAllowedOrigins(),
       methods: ['GET', 'POST'],
       credentials: true
     }

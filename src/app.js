@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const { getAllowedOrigins } = require('./config/corsOrigins');
 
 const authRoutes = require('./routes/auth.routes');
 const projectRoutes = require('./routes/project.routes');
@@ -8,10 +9,18 @@ const messageRoutes = require('./routes/message.routes');
 
 const app = express();
 
-app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:3000',
-  credentials: true
-}));
+const allowedOrigins = getAllowedOrigins();
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin) return callback(null, true);
+      if (allowedOrigins.includes(origin)) return callback(null, true);
+      return callback(null, false);
+    },
+    credentials: true
+  })
+);
 app.use(express.json());
 
 app.use('/api/auth', authRoutes);
